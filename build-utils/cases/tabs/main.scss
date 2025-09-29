@@ -1,0 +1,138 @@
+@import "@/styles/resets-bs.scss";
+@import "@/styles/breakpoints.scss";
+
+$color-gray: #b5b5b5;
+
+.tmpl_hh {
+  &_wrapper {
+    position: relative;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    line-height: 16px;
+  }
+
+  &_hide {
+    display: none;
+  }
+
+  &_flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &_burger {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 60px;
+    height: 100%;
+    padding: 0;
+    transition: background 0.8s ease;
+
+    & > span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      border-radius: 10px;
+      background-color: #fff;
+      transition: all 0.3s ease-in-out;
+
+      &:not(:last-child) {
+        margin-bottom: 5px;
+      }
+    }
+
+    &--active {
+      background-color: #000 !important;
+
+      & > span {
+        margin: 0 !important;
+      }
+
+      & > span:nth-child(2) {
+        opacity: 0;
+      }
+
+      & > span:nth-child(1) {
+        transform: translateY(4px) rotate(45deg);
+      }
+
+      & > span:nth-child(3) {
+        transform: translateY(0) rotate(-45deg);
+      }
+    }
+  }
+
+  &_burger:hover {
+    background-color: #000;
+  }
+
+  &_nav {
+    box-sizing: border-box;
+    background-color: #000;
+
+    @include screen-lt("lg") {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 100;
+      flex-direction: column;
+      gap: 18px 0;
+      align-items: center;
+      width: 100%;
+      padding: 50px;
+      transition: 700ms;
+      transform: translateY(-1000px);
+
+      @include screen-lt("md") {
+        padding: 50px 30px;
+      }
+
+      @include screen-lt("sm") {
+        padding: 50px 20px;
+      }
+    }
+
+    &_mobile-active {
+      transform: translateY(55px);
+    }
+
+    &__button {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 20px !important;
+      color: #fff;
+      font-size: 14px;
+      line-height: 16px;
+
+      &--active {
+        background-color: #e30000 !important;
+      }
+    }
+  }
+
+  &_header_mobile {
+    display: none;
+
+    @include screen-lt("lg") {
+      position: relative;
+      z-index: 99;
+      display: flex;
+      justify-content: end;
+      align-items: center;
+      height: 60px;
+      background-color: #e30000;
+    }
+  }
+
+  & .tmpl_hh_tab {
+    display: none;
+
+    &--active {
+      display: block;
+    }
+  }
+}

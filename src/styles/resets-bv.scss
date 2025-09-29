@@ -1,0 +1,175 @@
+@import "./breakpoints.scss";
+
+.hht-vacancydescription {
+  padding: 0;
+}
+
+.tmpl_hh_wrapper {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  width: 100%;
+  max-width: 690px;
+  margin: 0 auto;
+  font-weight: 400;
+  font-size: 16px;
+  font-family: Arial, sans-serif;
+  line-height: 22px;
+  letter-spacing: 0.01em;
+  word-break: normal;
+
+  @include screen-lt("lg") {
+    max-width: 610px;
+  }
+
+  & p,
+  & h1,
+  & h2,
+  & h3,
+  & h4,
+  & h5,
+  & h6,
+  & a,
+  & img,
+  & ol,
+  & ul,
+  & li {
+    vertical-align: baseline;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-weight: inherit;
+    font-size: inherit;
+  }
+
+  & ul {
+    list-style: none;
+  }
+
+  & a {
+    text-decoration: none;
+  }
+
+  & a:hover {
+    color: inherit;
+  }
+
+  & img {
+    display: block;
+  }
+
+  & button {
+    display: block;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    outline: none;
+    font-family: Arial, sans-serif;
+    cursor: pointer;
+
+    svg {
+      cursor: pointer;
+    }
+  }
+
+  & .l-cell,
+  & .l-paddings {
+    padding: 0 !important;
+  }
+
+  & .b-vacancy-desc-wrapper {
+    margin-top: 0 !important;
+  }
+
+  & .b-vacancy-desc {
+    overflow: visible !important;
+    line-height: inherit;
+  }
+}
+
+.tmpl_hh_content {
+  & ol li b,
+  & ol li strong,
+  & ol li p b,
+  & ol li p strong,
+  & ul li b,
+  & ul li strong,
+  & ul li p b,
+  & ul li p strong {
+    margin: 0 !important;
+    color: inherit !important;
+    font-size: inherit !important;
+    line-height: inherit;
+    text-transform: none;
+  }
+
+  & ol li p,
+  & ul li p {
+    margin: 0;
+    font-weight: normal;
+  }
+
+  & p {
+    margin-bottom: 16px;
+  }
+
+  & p b,
+  & p strong {
+    display: inline;
+    margin: 0;
+  }
+
+  & ol,
+  & ul {
+    margin-bottom: 32px;
+    margin-left: 18px;
+    list-style: none !important;
+  }
+
+  & ol {
+    counter-reset: list_counter;
+  }
+
+  & li {
+    position: relative;
+    margin-bottom: 8px;
+    font-size: 16px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  & ul ul,
+  & ul ol,
+  & ol ol,
+  & ol ul {
+    margin-top: 14px;
+  }
+
+  & ol > li {
+    counter-increment: list_counter;
+  }
+
+  & ul > li::before {
+    content: "";
+    position: absolute;
+    top: 9px;
+    left: -18px;
+    width: 5px;
+    height: 5px;
+    border-radius: 100%;
+    background-color: #000;
+  }
+
+  & ol > li::before {
+    content: counter(list_counter) ".";
+    right: 100%;
+    left: auto;
+    margin-right: 2px;
+  }
+
+  & :last-child {
+    margin-bottom: 0;
+  }
+}

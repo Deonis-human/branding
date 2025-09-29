@@ -1,0 +1,22 @@
+{
+  "tabWidth": 2,
+  "bracketSpacing": false,
+  "printWidth": 160,
+  "endOfLine": "auto",
+  "arrowParens": "always",
+  "colorVariables": true,
+  "colorFormat": "hex",
+  "trailingComments": "none",
+  "overrides": [
+    {
+      "files": "*.scss",
+      "options": {
+        "parser": "scss",
+        "scss": {
+          "indentWidth": 2,
+          "emptyLineBefore": "always"
+        }
+      }
+    }
+  ]
+}

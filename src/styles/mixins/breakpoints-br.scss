@@ -1,0 +1,63 @@
+@import "@/styles/breakpoints.scss";
+
+@mixin breakpoints-br {
+  & br,
+  & p,
+  & div {
+    &.tmpl_hh_xxl {
+      display: none;
+
+      @include screen-eq("xxl") {
+        display: block !important;
+      }
+    }
+
+    &.tmpl_hh_xl {
+      display: none;
+
+      @include screen-eq("xl") {
+        display: block !important;
+      }
+    }
+
+    &.tmpl_hh_lg {
+      display: none;
+
+      @include screen-eq("lg") {
+        display: block !important;
+      }
+    }
+
+    &.tmpl_hh_md {
+      display: none;
+
+      @include screen-eq("md") {
+        display: block !important;
+      }
+    }
+
+    &.tmpl_hh_sm {
+      display: none;
+
+      @include screen-eq("sm") {
+        display: block !important;
+      }
+    }
+
+    &.tmpl_hh_desctop {
+      display: none;
+
+      @include screen-gt("lg") {
+        display: block !important;
+      }
+    }
+
+    &.tmpl_hh_mobile {
+      display: none;
+
+      @include screen-lt("md") {
+        display: block !important;
+      }
+    }
+  }
+}

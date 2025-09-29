@@ -1,0 +1,24 @@
+/** @format */
+
+@keyframes no-transform {
+  100% {
+    -webkit-transform: none;
+    transform: none;
+  }
+}
+
+.tmpl_hh_carousel {
+  &__line {
+    display: flex;
+    white-space: nowrap;
+  }
+
+  &__item {
+    -webkit-transform: translateX(-1780px);
+    -ms-transform: translateX(-1780px);
+    transform: translateX(-1780px); /* зависит от длины содержимого .tmpl_hh_carousel__item */
+    -webkit-animation: no-transform 25s linear infinite;
+    animation: no-transform 25s linear infinite;
+    animation-direction: reverse;
+  }
+}

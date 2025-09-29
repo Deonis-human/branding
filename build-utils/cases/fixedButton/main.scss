@@ -1,0 +1,51 @@
+&__wrapper {
+    position: absolute;
+    right: 60px;
+    top: 210px;
+
+    @include screen-lt('xl') {
+      right: 45px;
+    }
+
+    @include screen-lt('lg') {
+      top: 10px;
+      right: 105px;
+    }
+
+    @include screen-lt('md') {
+      right: 90px;
+    }
+  }
+
+  & a {
+    position: fixed;
+    width: 170px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 130%;
+    color: $color-white-light;
+    background-color: $color-blue-2;
+    transform: rotate(-90deg);
+    box-shadow: 0px 0px 20px 0px #0097F5;
+    z-index: 2;
+
+    @include screen-lt('xl') {
+      width: 120px;
+      height: 30px;
+    }
+
+    @include screen-lt('lg') {
+      transform: rotate(0);
+      box-shadow: none;
+    }
+
+    @include screen-lt('md') {
+      width: 100px;
+      font-size: 16px;
+    }
+  }

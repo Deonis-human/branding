@@ -1,0 +1,362 @@
+@mixin list($mt: 0, $row-gap, $col-gap, $jc: space-between, $ait: flex-start) {
+  & .tmpl_hh_list {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: $mt;
+
+    @if $row-gap {
+      row-gap: $row-gap;
+    }
+
+    @if $col-gap {
+      column-gap: $col-gap;
+    }
+
+    @if $jc {
+      justify-content: $jc;
+    }
+
+    @if $ait {
+      align-items: $ait;
+    }
+  }
+}
+
+@mixin bg-cover($url, $color: $color-bg) {
+  /* @include  bg-cover('', $color: $color-bg); */
+  background: url($url) $color center/cover no-repeat;
+}
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin flex-space {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+@mixin flex-center-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin flex-left-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+@mixin pt-calc($h, $w) {
+  padding-top: calc(($h / $w) * 100%);
+}
+@mixin pb-calc($h, $w) {
+  padding-bottom: calc(($h / $w) * 100%);
+}
+@mixin img-adaptive($max-w: 100%) {
+  width: 100%;
+  max-width: $max-w;
+  height: auto;
+}
+
+@mixin box-horizontal($px) {
+  /* @include box-horisontal(px); */
+  padding-right: $px;
+  padding-left: $px;
+}
+
+@mixin box-horizontal-md($px-md) {
+  padding-right: $px-md;
+  padding-left: $px-md;
+}
+
+@mixin box-vertical($py) {
+  /* @include box-vertical(px); */
+  padding-top: $py;
+  padding-bottom: $py;
+}
+
+@mixin box-vertical-md($py-md) {
+  padding-top: $py-md;
+  padding-bottom: $py-md;
+}
+
+@mixin swiper-img($number, $img-url) {
+  .tmpl_hh_swiper__slide-#{$number} {
+    background: url($img-url) center/cover no-repeat;
+  }
+}
+
+@mixin vacancy-titles($mb: false, $fw: 700, $fs: normal, $fz: false, $lh: false, $tt: false, $col: inherit, $firstmt: false) {
+  & h2,
+  & p.tmpl_hh_content_title,
+  & b.tmpl_hh_content_title,
+  & strong.tmpl_hh_content_title {
+    display: block;
+    @if $mb {
+      margin-bottom: $mb;
+    }
+
+    @if $fw {
+      font-weight: $fw;
+    }
+
+    @if $fs {
+      font-style: $fs;
+    }
+
+    @if $fz {
+      font-size: $fz;
+    }
+
+    @if $lh {
+      line-height: $lh;
+    }
+
+    @if $tt {
+      text-transform: $tt;
+    }
+
+    @if $col {
+      color: $col;
+    }
+  }
+
+  & h2.tmpl_hh_content_title--first,
+  & p.tmpl_hh_content_title--first,
+  & b.tmpl_hh_content_title--first,
+  & strong.tmpl_hh_content_title--first {
+    @if $firstmt {
+      margin-top: $firstmt;
+    }
+  }
+
+  & h2,
+  & p.tmpl_hh_content_title > b,
+  & p.tmpl_hh_content_title > strong {
+    @if $fw {
+      font-weight: $fw;
+    }
+
+    @if $fs {
+      font-style: $fs;
+    }
+
+    @if $fz {
+      font-size: $fz;
+    }
+
+    @if $lh {
+      line-height: $lh;
+    }
+
+    @if $tt {
+      text-transform: $tt;
+    }
+    @if $col {
+      color: $col;
+    }
+  }
+}
+
+@mixin vacancy-list(
+  $pfz: false,
+  $plh: false,
+  $col: false,
+  $ulmb: false,
+  $ulml: false,
+  $limb: false,
+  $bfrad: false,
+  $bfbr: false,
+  $bfcol: false,
+  $bftop: false,
+  $bflef: false,
+  $bfcon: false
+) {
+  & p,
+  & div {
+    font-weight: 400;
+    font-style: normal;
+
+    @if $pfz {
+      font-size: $pfz;
+    }
+
+    @if $plh {
+      line-height: $plh;
+    }
+  }
+
+  & ul {
+    @if $ulml {
+      margin-left: $ulml;
+    }
+
+    &:not(:last-child) {
+      @if $ulmb {
+        margin-bottom: $ulmb;
+      }
+    }
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    & li {
+      font-weight: 400;
+      font-style: normal;
+
+      @if $pfz {
+        font-size: $pfz;
+      }
+
+      @if $plh {
+        line-height: $plh;
+      }
+
+      @if $col {
+        color: $col;
+      }
+
+      &:not(:last-of-type) {
+        @if $limb {
+          margin-bottom: $limb;
+        }
+      }
+
+      &::before {
+        @if $bfcon {
+          content: $bfcon;
+        }
+
+        @if $bfrad {
+          width: $bfrad;
+          height: $bfrad;
+        }
+
+        @if $bfcol {
+          background: $bfcol;
+        }
+
+        @if $bftop {
+          top: $bftop;
+        }
+
+        @if $bflef {
+          left: $bflef;
+        }
+
+        @if $bfbr {
+          border-radius: $bfbr;
+        }
+      }
+    }
+  }
+}
+
+@mixin font($fz, $lh: 1.1, $clr: inherit, $fw: 400, $tt: unset, $lp: inherit) {
+  color: $clr;
+  font-weight: $fw;
+  font-size: $fz;
+  line-height: $lh;
+  letter-spacing: $lp;
+  text-transform: $tt;
+}
+
+@mixin vacancy-titles-new($mb: false, $fw: 700, $fs: normal, $fz: false, $lh: false, $tt: false, $col: inherit, $firstmt: false) {
+  & h2 {
+    display: block;
+    @if $mb {
+      margin-bottom: $mb;
+    }
+
+    @if $fw {
+      font-weight: $fw;
+    }
+
+    @if $fs {
+      font-style: $fs;
+    }
+
+    @if $fz {
+      font-size: $fz;
+    }
+
+    @if $lh {
+      line-height: $lh;
+    }
+
+    @if $tt {
+      text-transform: $tt;
+    }
+
+    @if $col {
+      color: $col;
+    }
+  }
+
+  & h2:first-of-type {
+    @if $firstmt {
+      margin-top: $firstmt;
+    }
+  }
+}
+
+// WIP
+
+@mixin pt($t) {
+  padding-top: $t;
+}
+@mixin pb($b) {
+  padding-bottom: $b;
+}
+@mixin pl($l) {
+  padding-left: $l;
+}
+@mixin pr($r) {
+  padding-right: $r;
+}
+
+@mixin pd($direction: false, $t: 10px, $b: null, $l: null, $r: null) {
+  @if ($direction) {
+    @if ($direction == "y") {
+      @if ($t and $b) {
+        @include pt($t);
+        @include pb($b);
+      } @else if($t and not $b) {
+        @include pt($t);
+        @include pb($t);
+      }
+    } @else if ($direction == "x") {
+      @if ($t and $b) {
+        @include pl($t);
+        @include pr($b);
+      } @else if($t and not $b) {
+        @include pl($t);
+        @include pr($t);
+      }
+    } @else if ($direction == "all") {
+      @if ($t and not $b and not $l and not $r) {
+        @include pt($t);
+        @include pb($t);
+        @include pl($t);
+        @include pr($t);
+      } @else if ($t and $b and not $l and not $r) {
+        @include pt($t);
+        @include pb($t);
+        @include pl($b);
+        @include pr($b);
+      } @else if ($t, $b, $l, $r) {
+        @include pt($t);
+        @include pb($b);
+        @include pl($l);
+        @include pr($r);
+      }
+    }
+  }
+}

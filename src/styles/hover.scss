@@ -1,0 +1,14 @@
+@mixin isHover($example) {
+  
+  @media (hover: hover) {
+    .#{$example}:hover {
+      @content;
+    }
+  } 
+  
+  @media (hover: none) {
+    .#{$example}:active {
+      @content;
+    }
+  }
+}

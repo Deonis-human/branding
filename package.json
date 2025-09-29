@@ -1,0 +1,57 @@
+{
+  "name": "layout",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsx build-utils/build.ts",
+    "extract": "node ./build-utils/hh-extract.js",
+    "stylelint": "stylelint ./src/projects/\"**/*.scss\" --fix",
+    "create-project": "node ./build-utils/create-project.js",
+    "dev": "vite",
+    "dev:test": "cross-env PROJECT=test vite",
+    "build:test": "cross-env PROJECT=test npm run build"
+  },
+  "dependencies": {
+    "@types/cheerio": "^0.22.31",
+    "@vueuse/head": "^1.1.15",
+    "chalk": "^5.2.0",
+    "cheerio": "^1.0.0-rc.12",
+    "mjml": "^4.14.1",
+    "overlayscrollbars": "^2.4.3",
+    "owl.carousel": "^2.3.4",
+    "qs": "^6.14.0",
+    "rollup-plugin-inline-js": "^0.5.0",
+    "swiper": "^9.1.0",
+    "tsx": "^3.12.7",
+    "uglify-js": "^3.17.4",
+    "youtube-player": "^5.6.0"
+  },
+  "devDependencies": {
+    "@linthtml/linthtml": "^0.9.5",
+    "@types/jsdom": "^21.1.0",
+    "autoprefixer": "^10.4.13",
+    "cross-env": "^7.0.3",
+    "eslint": "^8.50.0",
+    "eslint-plugin-html": "^7.1.0",
+    "eslint-plugin-only-warn": "^1.1.0",
+    "lint-staged": "^14.0.1",
+    "postcss-hex-format": "^1.0.0",
+    "prettier": "^3.0.3",
+    "sass": "^1.58.3",
+    "stylelint": "^15.10.3",
+    "stylelint-color-format": "^1.1.0",
+    "stylelint-config-standard": "^34.0.0",
+    "stylelint-config-standard-scss": "^11.0.0",
+    "stylelint-order": "^6.0.3",
+    "stylelint-prettier": "^4.0.2",
+    "stylelint-scss": "^5.2.1",
+    "vite": "^4.1.4",
+    "vite-plugin-singlefile": "^0.13.3"
+  },
+  "lint-staged": {
+    "*.(scss)": [
+      "stylelint --fix"
+    ]
+  }
+}

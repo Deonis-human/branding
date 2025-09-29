@@ -1,0 +1,73 @@
+@import "./breakpoints.scss";
+
+.tmpl_hh_wrapper {
+  position: relative;
+  overflow: hidden;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+  color: #000;
+  font-size: 16px;
+  font-family: Arial, sans-serif;
+  line-height: 21px;
+  letter-spacing: normal;
+  word-break: normal;
+
+  @include screen-lt("xl") {
+    max-width: 930px;
+  }
+
+  @include screen-lt("lg") {
+    max-width: 610px;
+  }
+
+  & p {
+    letter-spacing: normal;
+  }
+
+  & p,
+  & a,
+  & img,
+  & ol,
+  & ul,
+  & li,
+  & h2,
+  & h3,
+  & h4,
+  & h5,
+  & h6,
+  & figure {
+    vertical-align: baseline;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    list-style: none;
+    font-weight: inherit;
+    font-size: inherit;
+  }
+
+  & a {
+    text-decoration: none;
+  }
+
+  & button {
+    display: block;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    outline: none;
+    font-family: Arial, sans-serif;
+    cursor: pointer;
+
+    svg {
+      cursor: pointer;
+    }
+  }
+
+  & img {
+    display: block;
+    user-select: none;
+  }
+}

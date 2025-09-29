@@ -1,0 +1,75 @@
+@import "@/styles/resets-bv.scss";
+@import "@/styles/breakpoints.scss";
+@import "@/styles/mixins/common.scss";
+@import "@/styles/mixins/breakpoints-br.scss";
+
+$main: #000;
+$gray: #b5b5b5;
+
+/* stylelint-disable block-no-empty */
+
+@include screen-lt("lg") {
+}
+
+@include screen-lt("md") {
+}
+
+@include screen-lt("sm") {
+}
+
+/* stylelint-enable block-no-empty */
+
+.tmpl_hh {
+  &_wrapper {
+    box-sizing: border-box;
+    color: $main;
+    font-size: 18px;
+    line-height: 120%;
+
+    & .tmpl_hh_designation {
+      color: $gray;
+      font-size: 14px;
+      line-height: 120%;
+    }
+
+    & h3.tmpl_hh_title {
+    }
+
+    & p.tmpl_hh_text,
+    & li.tmpl_hh_text {
+    }
+
+    & .tmpl_hh_box {
+      @include box-horizontal(0);
+    }
+
+    & .tmpl_hh_box-t {
+      padding-top: 0;
+    }
+
+    & .tmpl_hh_box-b {
+      padding-bottom: 0;
+    }
+
+    & * {
+      box-sizing: border-box;
+    }
+
+    @include breakpoints-br;
+  }
+
+  &_flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &_header {
+  }
+
+  &_content {
+    @include vacancy-titles($mb: 12px, $fz: 22px, $lh: 125%, $firstmt: 32px);
+
+    @include vacancy-list($pfz: 16px, $plh: 140%, $ulmb: 20px, $limb: 5px, $bfrad: 6px, $bfcol: $main, $bftop: 7px);
+  }
+}

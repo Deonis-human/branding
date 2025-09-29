@@ -1,0 +1,79 @@
+
+@use "sass:string";
+@import '@/styles/breakpoints.scss';
+
+/* stylelint-disable annotation-no-unknown */
+$default-selectors: 'xxl', 'xl', 'lg', 'md', 'sm';
+$sub-types: 'initial', 'block', 'flex'; // and other 'display' properties
+/* stylelint-enable annotation-no-unknown  */
+
+/* stylelint-disable at-rule-no-unknown */
+@mixin not-content($selector, $sub-type: 'initial') {
+  @if $sub-type == 'initial' {
+    &-#{$selector} {
+      display: initial;
+      
+      @include screen-eq($selector) {
+        display: none !important;
+      }
+    }
+  } @else {
+    &-#{$selector}--#{$sub-type} {
+      display: string.unquote($sub-type);
+  
+      @include screen-eq($selector) {
+        display: none !important;
+      }
+    }
+  }
+}
+
+@mixin not($sub-type, $all: true, $selectors...) {
+  .tmpl_hh_not {
+    @if $all {
+      @each $selector in $default-selectors {
+        @include not-content($selector, $sub-type);
+      }
+    } @else {
+      @each $selector in $selectors {
+        @include not-content($selector, $sub-type);
+      }
+    }
+  }
+}
+
+@mixin only-content($selector, $sub-type: 'initial') {
+  @if $sub-type == 'initial' {
+    &-#{$selector} {
+      display: none !important;
+      
+      @include screen-eq($selector) {
+        display: initial !important;
+      }
+    }
+  } @else {
+    &-#{$selector}--#{$sub-type} {
+      display: none !important;
+  
+      @include screen-eq($selector) {
+        display: string.unquote($sub-type) !important;
+      }
+    }
+  }
+}
+
+@mixin only($sub-type, $all: true, $selectors...) {
+  .tmpl_hh_only {
+    @if $all {
+      @each $selector in $default-selectors {
+        @include only-content($selector, $sub-type);
+      }
+    } @else {
+      @each $selector in $selectors {
+        @include only-content($selector, $sub-type);
+      }
+    }
+  }
+}
+
+/* stylelint-enable at-rule-no-unknown */
